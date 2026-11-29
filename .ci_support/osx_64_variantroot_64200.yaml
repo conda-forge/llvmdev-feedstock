@@ -20,6 +20,8 @@ python_min:
 - '3.11'
 target_platform:
 - osx-64
+variant:
+- root_64200
 zlib:
 - '1'
 zstd:
