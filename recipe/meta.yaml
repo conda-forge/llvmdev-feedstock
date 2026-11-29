@@ -1,4 +1,5 @@
 {% set version = "22.1.8" %}
+{% set build_number = 5 %}
 {% set major_ver = version.split(".")[0] %}
 {% set tail_ver = version.split(".")[-1] %}
 {% set maj_min = major_ver ~ "." ~ version.split(".")[1] %}
@@ -18,9 +19,14 @@ source:
     - patches/0001-pass-through-QEMU_LD_PREFIX-SDKROOT.patch
     # Backport https://github.com/llvm/llvm-project/pull/174774
     - patches/0002-amdgpu-fix-simulated-trap-continuation-block.patch
+{% if variant and variant.startswith("root_") %}
+    - patches/root/0001-UPSTREAM-ORC-Simplify-WaitingOnGraph-Coalescer-remov.patch
+    - patches/root/0002-UPSTREAM-ORC-WaitingOnGraph-perf-faster-dependence-p.patch
+    - patches/root/0003-UPSTREAM-TableGen-Emit-the-primary-input-file-in-d-d.patch
+{% endif %}
 
 build:
-  number: 4
+  number: {{ build_number }}
   merge_build_host: false
 
 requirements:
@@ -45,6 +51,9 @@ outputs:
     script: install_llvm.sh   # [unix]
     script: install_llvm.bat  # [win]
     build:
+      track_features:
+        - root         # [variant and variant.startswith("root_")]
+      string: {{ variant }}_h{{ PKG_HASH }}_{{ build_number }}
       activate_in_script: true
     requirements:
       build:
@@ -96,6 +105,9 @@ outputs:
   - name: libllvm{{ major_ver }}
     script: install_llvm.sh  # [not win]
     build:
+      track_features:
+        - root         # [variant and variant.startswith("root_")]
+      string: {{ variant }}_h{{ PKG_HASH }}_{{ build_number }}
       activate_in_script: true
       run_exports:                                                    # [not win]
         - {{ pin_subpackage("libllvm" ~ major_ver, max_pin="x.x") }}  # [not win]
@@ -128,6 +140,9 @@ outputs:
   # for run_exports
   - name: llvm
     build:
+      track_features:
+        - root         # [variant and variant.startswith("root_")]
+      string: {{ variant }}_h{{ PKG_HASH }}_{{ build_number }}
       run_exports:                                                    # [not win]
         - {{ pin_subpackage("libllvm" ~ major_ver, max_pin="x.x") }}  # [not win]
     requirements:
@@ -153,6 +168,9 @@ outputs:
     script: install_llvm.sh   # [unix]
     script: install_llvm.bat  # [win]
     build:
+      track_features:
+        - root         # [variant and variant.startswith("root_")]
+      string: {{ variant }}_h{{ PKG_HASH }}_{{ build_number }}
       activate_in_script: true
       # On Windows there are no symlinks and copying will create a new package
       # that is 300MB+
@@ -189,6 +207,9 @@ outputs:
     script: install_llvm.sh   # [unix]
     script: install_llvm.bat  # [win]
     build:
+      track_features:
+        - root         # [variant and variant.startswith("root_")]
+      string: {{ variant }}_h{{ PKG_HASH }}_{{ build_number }}
       activate_in_script: true
     requirements:
       build:
@@ -228,6 +249,9 @@ outputs:
     script: install_llvm.sh   # [unix]
     script: install_llvm.bat  # [win]
     build:
+      track_features:
+        - root         # [variant and variant.startswith("root_")]
+      string: {{ variant }}_h{{ PKG_HASH }}_{{ build_number }}
       run_exports:
         - {{ pin_subpackage("libllvm-c" ~ major_ver, max_pin="x.x") }}
       activate_in_script: true
@@ -257,6 +281,9 @@ outputs:
 
   - name: lit
     build:
+      track_features:
+        - root         # [variant and variant.startswith("root_")]
+      string: {{ variant }}_h{{ PKG_HASH }}_{{ build_number }}
       noarch: python
       script: python -m pip install llvm/utils/lit --no-deps -vv
       activate_in_script: true

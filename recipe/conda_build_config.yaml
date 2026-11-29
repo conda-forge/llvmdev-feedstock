@@ -5,3 +5,7 @@ cxx_compiler:          # [osx]
 
 github_actions_labels:                   # [win]
   - namespace-profile-8cpu-on-win-64     # [win]
+
+variant:
+  - default
+  - root_64200  # [linux or osx]
