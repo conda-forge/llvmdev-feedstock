@@ -21,14 +21,14 @@ source:
     - patches/0001-pass-through-QEMU_LD_PREFIX-SDKROOT.patch
 
 build:
-  number: 1
+  number: 2
   merge_build_host: false
 
 requirements:
   build:
     - {{ stdlib('c') }}
     - {{ compiler('cxx') }}
-    - cmake
+    - cmake >=3.20.0
     - ninja
     - python >=3
     - libcxx {{ cxx_compiler_version }}  # [osx]
@@ -51,7 +51,7 @@ outputs:
       build:
         - {{ stdlib('c') }}
         - {{ compiler('cxx') }}
-        - cmake
+        - cmake >=3.20.0
         - ninja
         - python >=3
         - m2-sed                             # [win]
@@ -105,7 +105,7 @@ outputs:
         - {{ stdlib('c') }}
         - {{ compiler('cxx') }}
         - ninja                    # [not win]
-        - cmake                    # [not win]
+        - cmake >=3.20.0           # [not win]
         - python >=3               # [not win]
         - libcxx {{ cxx_compiler_version }}  # [osx]
       host:
@@ -162,7 +162,7 @@ outputs:
       build:
         - {{ stdlib('c') }}
         - {{ compiler('cxx') }}
-        - cmake
+        - cmake >=3.20.0
         - ninja
         - python >=3
         - libcxx {{ cxx_compiler_version }}  # [osx]
@@ -195,7 +195,7 @@ outputs:
       build:
         - {{ stdlib('c') }}
         - {{ compiler('cxx') }}
-        - cmake
+        - cmake >=3.20.0
         - ninja
         - python >=3
         - libcxx {{ cxx_compiler_version }}  # [osx]
@@ -240,7 +240,7 @@ outputs:
       build:
         - {{ stdlib('c') }}
         - {{ compiler('cxx') }}
-        - cmake
+        - cmake >=3.20.0
         - ninja
         - libcxx {{ cxx_compiler_version }}  # [osx]
       host:
