@@ -1,4 +1,4 @@
-{% set version = "23.1.7" %}
+{% set version = "23.1.8" %}
 {% set major_ver = version.split(".")[0] %}
 {% set tail_ver = version.split(".")[-1] %}
 {% set maj_min = major_ver ~ "." ~ version.split(".")[1] %}
@@ -13,7 +13,7 @@ package:
 
 source:
   url: https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-{{ version.replace(".rc", "-rc") }}.tar.gz
-  sha256: c1ae583704cd0dbe66cc4face8b5ce4c1a0e2424cc019812cea5c2fb739ccea2
+  sha256: 3818e67e549ac0e6787088b1e7b412611425442dbb935a0b416c1d26fe693b21
   patches:
     - patches/0001-pass-through-QEMU_LD_PREFIX-SDKROOT.patch
 
@@ -40,7 +40,7 @@ requirements:
 outputs:
   # Contains everything
   - name: llvmdev
-    script: install_llvm.sh   # [unix]
+    script: install_llvm.sh  # [unix]
     script: install_llvm.bat  # [win]
     build:
       activate_in_script: true
@@ -91,7 +91,7 @@ outputs:
     script: install_llvm.sh  # [not win]
     build:
       activate_in_script: true
-      run_exports:                                                    # [not win]
+      run_exports:   # [not win]
         - {{ pin_subpackage("libllvm" ~ major_ver, max_pin="x.x") }}  # [not win]
     requirements:
       build:
@@ -124,7 +124,7 @@ outputs:
   # for run_exports
   - name: llvm
     build:
-      run_exports:                                                    # [not win]
+      run_exports:   # [not win]
         - {{ pin_subpackage("libllvm" ~ major_ver, max_pin="x.x") }}  # [not win]
     requirements:
       build:
@@ -133,7 +133,7 @@ outputs:
         - libxml2-devel
         - zlib
         - zstd
-      run:                                                            # [not win]
+      run:   # [not win]
         - {{ pin_subpackage("libllvm" ~ major_ver, exact=True) }}     # [not win]
       run_constrained:
         - llvmdev     {{ version }}
@@ -146,7 +146,7 @@ outputs:
 
   # Contains LLVM tools with a version suffix
   - name: llvm-tools-{{ major_ver }}
-    script: install_llvm.sh   # [unix]
+    script: install_llvm.sh  # [unix]
     script: install_llvm.bat  # [win]
     build:
       activate_in_script: true
@@ -182,7 +182,7 @@ outputs:
 
   # Contains LLVM tools
   - name: llvm-tools
-    script: install_llvm.sh   # [unix]
+    script: install_llvm.sh  # [unix]
     script: install_llvm.bat  # [win]
     build:
       activate_in_script: true
@@ -221,7 +221,7 @@ outputs:
 
   # Contains LLVM-C shared library
   - name: libllvm-c{{ major_ver }}
-    script: install_llvm.sh   # [unix]
+    script: install_llvm.sh  # [unix]
     script: install_llvm.bat  # [win]
     build:
       run_exports:
